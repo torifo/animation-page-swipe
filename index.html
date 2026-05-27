@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ページ名スワイプ — Animation Studies</title>
+  <meta name="description" content="ナビ操作で全画面オーバーレイが横切り、巨大なページ名がスワイプして次ページを出すトランジション。Lusion / Active Theory 風。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="site">
+  <a class="back" href="../">
+    <span class="arrow">←</span>
+    <span>ANIMATION · INDEX</span>
+  </a>
+  <span class="cell-marker">PAGE SWIPE</span>
+</header>
+
+<!-- ─── The Reusable Component ─── -->
+<div class="swipe" data-page-swipe>
+
+  <nav class="sw-nav" data-sw-nav>
+    <span class="sw-brand">MERIDIAN</span>
+    <span class="sw-nav-links">
+      <button class="sw-link is-current" data-sw-to="0">HOME</button>
+      <button class="sw-link" data-sw-to="1">WORK</button>
+      <button class="sw-link" data-sw-to="2">STUDIO</button>
+      <button class="sw-link" data-sw-to="3">CONTACT</button>
+    </span>
+  </nav>
+
+  <p class="sw-hint">ナビ / ← → キー / 横スワイプ で移動</p>
+
+  <div class="sw-stage" data-sw-stage>
+
+    <!-- HOME -->
+    <section class="sw-page is-active sw-page--a" data-sw-name="HOME">
+      <span class="sw-no">MERIDIAN — 東京・蔵前</span>
+      <h1>Independent<br>design studio.</h1>
+      <p>ブランド・ウェブ・モーションを分業せず一つのチームで設計する、6 人の小さなスタジオ。2019 年設立。</p>
+      <p class="sw-meta">Selected clients — Aoyama Coffee / NUMA / Tidal Festival / Kuro Bank</p>
+    </section>
+
+    <!-- WORK -->
+    <section class="sw-page sw-page--b" data-sw-name="WORK">
+      <span class="sw-no">02 — SELECTED WORK</span>
+      <h2 class="sw-h">Work</h2>
+      <ul class="sw-list">
+        <li><span class="sw-li-name">Aoyama Coffee</span><span class="sw-li-role">Brand &amp; Web</span><span class="sw-li-year">2025</span></li>
+        <li><span class="sw-li-name">NUMA Skincare</span><span class="sw-li-role">Packaging</span><span class="sw-li-year">2025</span></li>
+        <li><span class="sw-li-name">Tidal Festival</span><span class="sw-li-role">Identity &amp; Motion</span><span class="sw-li-year">2024</span></li>
+        <li><span class="sw-li-name">Kuro Bank</span><span class="sw-li-role">Product Design</span><span class="sw-li-year">2024</span></li>
+      </ul>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="sw-page sw-page--c" data-sw-name="STUDIO">
+      <span class="sw-no">03 — ABOUT</span>
+      <h2 class="sw-h">Studio</h2>
+      <p>戦略から実装まで、肩書きで分けずに全員が手を動かす。少人数だからこそ、一貫した手触りを最後まで通す。</p>
+      <ul class="sw-tags">
+        <li>Brand Identity</li><li>Web Design</li><li>Motion</li><li>Art Direction</li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sw-page sw-page--d" data-sw-name="CONTACT">
+      <span class="sw-no">04 — SAY HELLO</span>
+      <h2 class="sw-h">Contact</h2>
+      <p>新規のご相談はこちらへ。通常 2 営業日以内に返信します。</p>
+      <a class="sw-cta" href="#">hello@meridian.studio →</a>
+      <p class="sw-meta">Tokyo / Kuramae — Instagram @meridian.studio</p>
+    </section>
+
+    <!-- transition overlay（ステージ内に置き、stage の overflow:hidden でクリップ） -->
+    <div class="sw-overlay" data-sw-overlay aria-hidden="true">
+      <span class="sw-label" data-sw-label></span>
+    </div>
+
+  </div>
+</div>
+
+<main>
+  <section class="notes">
+    <div class="shou"><h2>使い方</h2><span class="no">— USAGE</span></div>
+    <p class="frame">↑ これは架空のデザインスタジオ「MERIDIAN」の想定サイト。Work / Studio / Contact を行き来する遷移にページ名スワイプを使う例です。少人数スタジオ・ポートフォリオ・ブランドサイトなど「体験の質を取る」サイト向けの演出。</p>
+    <div class="notes-grid">
+      <div class="note">
+        <span class="note-no">01</span>
+        <h3>2 ファイルをコピー</h3>
+        <p><code>style.css</code> / <code>script.js</code> を移植先へ。外部依存ゼロ。</p>
+      </div>
+      <div class="note">
+        <span class="note-no">02</span>
+        <h3>マークアップ</h3>
+        <p><code>.swipe[data-page-swipe]</code> の中に、ナビ（<code>[data-sw-to]</code>）・ページ群（<code>.sw-page[data-sw-name]</code>）・オーバーレイ（<code>[data-sw-overlay]</code> + <code>[data-sw-label]</code>）を置く。</p>
+      </div>
+      <div class="note">
+        <span class="note-no">03</span>
+        <h3>2 フェーズ遷移</h3>
+        <p>① オーバーレイが右→中央で画面を覆い、巨大な行き先名を表示 ② 中身を差し替え ③ オーバーレイが中央→左へ抜けて新ページを出す。</p>
+      </div>
+    </div>
+
+    <h3 class="sub-h">カスタマイズ可能な CSS 変数</h3>
+    <div class="vars">
+      <div class="var"><code>--sw-dur</code><span>1 フェーズ（覆う / 抜ける）の時間</span><em>620ms</em></div>
+      <div class="var"><code>--sw-ease</code><span>イージング</span><em>cubic-bezier(.76,0,.24,1)</em></div>
+      <div class="var"><code>--sw-overlay-bg</code><span>オーバーレイの背景色</span><em>#0a0a0a</em></div>
+      <div class="var"><code>--sw-label</code><span>巨大ページ名の色</span><em>#fff</em></div>
+      <div class="var"><code>--sw-stage-h</code><span>ステージ高さ</span><em>min(78vh,640px)</em></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 ANIMATION DESIGN STUDY</span>
+  <a href="../">← INDEX</a>
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
