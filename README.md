@@ -14,6 +14,23 @@
 | 依存 | なし（Pure HTML + CSS + Vanilla JS） |
 | 推奨配置 | ポートフォリオ／ブランドサイトのページ遷移 |
 
+
+## スキルとして導入 / Install as a skill
+
+このリポジトリは Claude Code / Codex CLI 共通の **`SKILL.md`**（オープン標準）を同梱しており、AI エージェントのスキルとして使えます。リポジトリ自体をスキルディレクトリへリンクするだけです。
+
+This repo ships a cross-agent **`SKILL.md`** (open standard) usable by both Claude Code and Codex CLI. Just link the repo into the agent's skills directory.
+
+```bash
+# Claude Code
+ln -s "$(pwd)" ~/.claude/skills/anim-page-swipe
+# Codex CLI
+ln -s "$(pwd)" ~/.codex/skills/anim-page-swipe
+```
+
+エージェントを再起動すると `description` に基づき自動でマッチします（スキル名: `anim-page-swipe`）。
+Restart the agent; it is matched automatically by the skill's `description` (skill name: `anim-page-swipe`).
+
 ## 仕組み（2 フェーズ）
 
 | フェーズ | オーバーレイ | 巨大ラベル |
