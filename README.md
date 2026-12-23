@@ -2,7 +2,7 @@
 
 > ナビ操作で全画面オーバーレイが横切り、巨大な行き先ページ名がスワイプしてから次ページが現れるトランジション。オーバーレイが「覆う → 抜ける」の 2 フェーズ。
 
-**Live demo**: `./index.html`
+**Live demo**: https://torifo.github.io/animation-page-swipe/
 
 ## 概要
 
