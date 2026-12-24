@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ページ名スワイプ — Animation Studies</title>
   <meta name="description" content="ナビ操作で全画面オーバーレイが横切り、巨大なページ名がスワイプして次ページを出すトランジション。Lusion / Active Theory 風。" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="canonical" href="https://torifo.github.io/animation-page-swipe/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 24 24'><path fill='%23f4f3ee' d='M-3-3h24v24H-3z'/><path stroke='%230a0a0a' stroke-width='3' stroke-dasharray='3 2' d='M0 1.5h18M0 6.5h18M0 11.5h18M0 16.5h18'/><path fill='%23ff2d55' d='M14 9h5v5h-5z'/></svg>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ページ名スワイプ — Animation Studies" />
+  <meta property="og:description" content="ナビ操作で全画面オーバーレイが横切り、巨大なページ名がスワイプして次ページを出すトランジション。Lusion / Active Theory 風。" />
+  <meta property="og:url" content="https://torifo.github.io/animation-page-swipe/" />
+  <meta property="og:image" content="https://torifo.github.io/animation-page-swipe/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ページ名スワイプ — Animation Studies" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12,37 +24,47 @@
 </head>
 <body>
 
+<a class="skip" href="#main">本文へ</a>
 <header class="site">
-  <a class="back" href="../">
-    <span class="arrow">←</span>
-    <span>ANIMATION · INDEX</span>
-  </a>
+  <button class="back" type="button" popovertarget="anim-index">
+    <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-dasharray="3 2" d="M0 1.5h18M0 6.5h18M0 11.5h18M0 16.5h18"/><path class="here" d="M14 9h5v5h-5z"/></svg>
+    <span><span class="wide">ANIMATION · </span>INDEX</span>
+  </button>
   <span class="cell-marker">PAGE SWIPE</span>
+  <nav id="anim-index" class="anim-index" popover aria-label="16 の習作">
+    <div class="use" aria-hidden="true"><span></span><span>はじまり</span><span>スクロール</span><span>ホバー</span><span>切り替え</span></div>
+    <div class="row"><b>幾何学</b><ul><li><a href="https://torifo.github.io/animation-grid-reveal/">グリッドリビール</a></li><li><a href="https://torifo.github.io/animation-line-draw/">ライン描画</a></li><li><a href="https://torifo.github.io/animation-rect-ripple/">矩形リップル</a></li><li><a href="https://torifo.github.io/animation-iris-shutter/">アイリス遷移</a></li></ul></div>
+    <div class="row"><b>流体</b><ul><li><a href="https://torifo.github.io/animation-blob-morph/">ブロブ変形</a></li><li><a href="https://torifo.github.io/animation-wave-parallax/">波のパララックス</a></li><li><a href="https://torifo.github.io/animation-liquid-cursor/">液体カーソル</a></li><li><a href="https://torifo.github.io/animation-fluid-mask/">流体マスク</a></li></ul></div>
+    <div class="row"><b>文字</b><ul><li><a href="https://torifo.github.io/animation-letter-split/">文字の組み上げ</a></li><li><a href="https://torifo.github.io/animation-scroll-type/">拡縮タイポ</a></li><li><a href="https://torifo.github.io/animation-text-shuffle/">文字シャッフル</a></li><li><a href="https://torifo.github.io/animation-page-swipe/" aria-current="page">頁名スワイプ</a></li></ul></div>
+    <div class="row"><b>立体</b><ul><li><a href="https://torifo.github.io/animation-card-rotate/">カード回転</a></li><li><a href="https://torifo.github.io/animation-layered-parallax/">重なる層</a></li><li><a href="https://torifo.github.io/animation-tilt-card/">ティルト</a></li><li><a href="https://torifo.github.io/animation-camera-dive/">カメラ遷移</a></li></ul></div>
+  </nav>
 </header>
+
+<main id="main">
 
 <!-- ─── The Reusable Component ─── -->
 <div class="swipe" data-page-swipe>
 
-  <nav class="sw-nav" data-sw-nav>
+  <nav class="sw-nav" data-sw-nav aria-label="MERIDIAN">
     <span class="sw-brand">MERIDIAN</span>
     <span class="sw-nav-links">
-      <button class="sw-link is-current" data-sw-to="0">HOME</button>
-      <button class="sw-link" data-sw-to="1">WORK</button>
-      <button class="sw-link" data-sw-to="2">STUDIO</button>
-      <button class="sw-link" data-sw-to="3">CONTACT</button>
+      <button class="sw-link" type="button" data-sw-to="0">HOME</button>
+      <button class="sw-link" type="button" data-sw-to="1">WORK</button>
+      <button class="sw-link" type="button" data-sw-to="2">STUDIO</button>
+      <button class="sw-link" type="button" data-sw-to="3">CONTACT</button>
     </span>
   </nav>
 
-  <p class="sw-hint">ナビ / ← → キー / 横スワイプ で移動</p>
+  <p class="sw-hint">名前を<wbr>押すか、画面を<wbr>横に<wbr>払うと<wbr>ページが<wbr>替わる。<span class="sw-key">← → キーでも。</span></p>
 
   <div class="sw-stage" data-sw-stage>
 
     <!-- HOME -->
-    <section class="sw-page is-active sw-page--a" data-sw-name="HOME">
+    <section class="sw-page sw-page--a" data-sw-name="HOME">
       <span class="sw-no">MERIDIAN — 東京・蔵前</span>
       <h1>Independent<br>design studio.</h1>
-      <p>ブランド・ウェブ・モーションを分業せず一つのチームで設計する、6 人の小さなスタジオ。2019 年設立。</p>
-      <p class="sw-meta">Selected clients — Aoyama Coffee / NUMA / Tidal Festival / Kuro Bank</p>
+      <p>ブランド・<wbr>ウェブ・<wbr>モーションを<span>分業せず</span>一つの<wbr>チームで<span>設計する、</span><span>6 人の<wbr>小さな<wbr>スタジオ。</span><span>2019 年設立。</span></p>
+      <p class="sw-meta">Selected clients —<br>Aoyama&nbsp;Coffee&nbsp;/ NUMA&nbsp;/ Tidal&nbsp;Festival&nbsp;/ Kuro&nbsp;Bank</p>
     </section>
 
     <!-- WORK -->
@@ -61,7 +83,7 @@
     <section class="sw-page sw-page--c" data-sw-name="STUDIO">
       <span class="sw-no">03 — ABOUT</span>
       <h2 class="sw-h">Studio</h2>
-      <p>戦略から実装まで、肩書きで分けずに全員が手を動かす。少人数だからこそ、一貫した手触りを最後まで通す。</p>
+      <p>戦略から<wbr>実装まで、<span>肩書きで<wbr>分けずに</span><span>全員が<wbr>手を<wbr>動かす。</span><span>少人数だからこそ、</span><span>一貫した<wbr>手触りを</span><span>最後まで<wbr>通す。</span></p>
       <ul class="sw-tags">
         <li>Brand Identity</li><li>Web Design</li><li>Motion</li><li>Art Direction</li>
       </ul>
@@ -71,12 +93,12 @@
     <section class="sw-page sw-page--d" data-sw-name="CONTACT">
       <span class="sw-no">04 — SAY HELLO</span>
       <h2 class="sw-h">Contact</h2>
-      <p>新規のご相談はこちらへ。通常 2 営業日以内に返信します。</p>
-      <a class="sw-cta" href="#">hello@meridian.studio →</a>
-      <p class="sw-meta">Tokyo / Kuramae — Instagram @meridian.studio</p>
+      <p>新規のご相談はこちらへ。<span>通常 2 営業日以内に<wbr>返信します。</span></p>
+      <p class="sw-mail">hello@meridian.studio</p>
+      <p class="sw-meta">Tokyo / Kuramae — <span>Instagram @meridian.studio</span></p>
     </section>
 
-    <!-- transition overlay（ステージ内に置き、stage の overflow:hidden でクリップ） -->
+    <!-- 名前を載せて横切る板。ステージの中に置き、はみ出しはステージが切る -->
     <div class="sw-overlay" data-sw-overlay aria-hidden="true">
       <span class="sw-label" data-sw-label></span>
     </div>
@@ -84,42 +106,42 @@
   </div>
 </div>
 
-<main>
+
   <section class="notes">
     <div class="shou"><h2>使い方</h2><span class="no">— USAGE</span></div>
-    <p class="frame">↑ これは架空のデザインスタジオ「MERIDIAN」の想定サイト。Work / Studio / Contact を行き来する遷移にページ名スワイプを使う例です。少人数スタジオ・ポートフォリオ・ブランドサイトなど「体験の質を取る」サイト向けの演出。</p>
+    <p class="frame">↑ これは<wbr>架空の<wbr>デザインスタジオ「MERIDIAN」の<wbr>想定サイト。Work / Studio / Contact を<wbr>行き来する<wbr>遷移に<wbr>ページ名スワイプを<wbr>使う<wbr>例です。少人数スタジオ・<wbr>ポートフォリオ・<wbr>ブランドサイトなど<wbr>「体験の<wbr>質を<wbr>取る」<wbr>サイト向けの<wbr>演出。</p>
     <div class="notes-grid">
       <div class="note">
         <span class="note-no">01</span>
         <h3>2 ファイルをコピー</h3>
-        <p><code>style.css</code> / <code>script.js</code> を移植先へ。外部依存ゼロ。</p>
+        <p><code>style.css</code> の COMPONENT の<wbr>印の<wbr>中と <code>script.js</code> を<wbr>移植先へ。外部依存ゼロ。</p>
       </div>
       <div class="note">
         <span class="note-no">02</span>
         <h3>マークアップ</h3>
-        <p><code>.swipe[data-page-swipe]</code> の中に、ナビ（<code>[data-sw-to]</code>）・ページ群（<code>.sw-page[data-sw-name]</code>）・オーバーレイ（<code>[data-sw-overlay]</code> + <code>[data-sw-label]</code>）を置く。</p>
+        <p><code>.swipe[data-page-swipe]</code> の<wbr>中に、ナビ（<code>[data-sw-to]</code>）と<wbr>ステージ（<code>[data-sw-stage]</code>）。ステージの<wbr>中へ<wbr>ページ（<code>.sw-page[data-sw-name]</code>）を<wbr>並べ、最後に<wbr>オーバーレイ（<code>[data-sw-overlay]</code>）を<wbr>置く。</p>
       </div>
       <div class="note">
         <span class="note-no">03</span>
         <h3>2 フェーズ遷移</h3>
-        <p>① オーバーレイが右→中央で画面を覆い、巨大な行き先名を表示 ② 中身を差し替え ③ オーバーレイが中央→左へ抜けて新ページを出す。</p>
+        <p>オーバーレイが<wbr>画面を<wbr>覆って<wbr>巨大な<wbr>行き先名を<wbr>見せ、裏で<wbr>ページを<wbr>差し替え、反対側へ<wbr>抜けて<wbr>新しい<wbr>ページを<wbr>出す。横に<wbr>払うと、覆うところまでが<wbr>指に<wbr>付いて<wbr>動く。浅ければ<wbr>戻る。</p>
       </div>
     </div>
 
     <h3 class="sub-h">カスタマイズ可能な CSS 変数</h3>
     <div class="vars">
-      <div class="var"><code>--sw-dur</code><span>1 フェーズ（覆う / 抜ける）の時間</span><em>620ms</em></div>
+      <div class="var"><code>--sw-dur</code><span>1 フェーズ（覆う / 抜ける）の<wbr>時間</span><em>620ms</em></div>
       <div class="var"><code>--sw-ease</code><span>イージング</span><em>cubic-bezier(.76,0,.24,1)</em></div>
-      <div class="var"><code>--sw-overlay-bg</code><span>オーバーレイの背景色</span><em>#0a0a0a</em></div>
-      <div class="var"><code>--sw-label</code><span>巨大ページ名の色</span><em>#fff</em></div>
-      <div class="var"><code>--sw-stage-h</code><span>ステージ高さ</span><em>min(78vh,640px)</em></div>
+      <div class="var"><code>--sw-overlay-bg</code><span>オーバーレイの<wbr>背景色</span><em>#0a0a0a</em></div>
+      <div class="var"><code>--sw-label</code><span>巨大ページ名の<wbr>色</span><em>#fff</em></div>
+      <div class="var"><code>--sw-stage-h</code><span>ステージの<wbr>高さ<wbr>（中身が<wbr>長ければ<wbr>伸びる）</span><em>min(68svh,640px)</em></div>
     </div>
   </section>
 </main>
 
 <footer>
   <span>© 2026 ANIMATION DESIGN STUDY</span>
-  <a href="../">← INDEX</a>
+  <a href="https://torifo.github.io/animation-card-rotate/">次の習作：カード回転<span aria-hidden="true"> →</span></a>
 </footer>
 
 <script src="./script.js"></script>
